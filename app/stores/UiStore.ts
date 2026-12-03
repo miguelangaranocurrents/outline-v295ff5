@@ -410,6 +410,9 @@ class UiStore {
       this.secondaryRightSidebar = panel;
     } else {
       this.rightSidebar = panel;
+      // Only the primary pane is persisted, so save the change straight away
+      // rather than relying on an unrelated update to write it.
+      this.persist();
     }
   };
 
